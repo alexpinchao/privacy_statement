@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pacha Time — Privacy Policy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563EB;
+            --primary-light: #3B82F6;
+            --primary-dark: #1D4ED8;
+            --accent: #F59E0B;
+            --bg: #F8FAFC;
+            --surface: #FFFFFF;
+            --text: #1E293B;
+            --text-secondary: #64748B;
+            --border: #E2E8F0;
+            --success: #10B981;
+            --warning: #F59E0B;
+            --gradient-start: #1E3A5F;
+            --gradient-end: #2563EB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 50%, #60A5FA 100%);
+            padding: 60px 20px 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 70%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 30%, rgba(255,255,255,0.05) 0%, transparent 50%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(1deg); }
+            66% { transform: translate(-20px, 20px) rotate(-1deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hero-logo svg {
+            width: 48px;
+            height: 48px;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.85);
+            font-weight: 400;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .wave-divider {
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 40px;
+            overflow: hidden;
+        }
+
+        .wave-divider svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px 60px;
+        }
+
+        /* Privacy Badge */
+        .privacy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #ECFDF5, #D1FAE5);
+            color: #065F46;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 32px;
+            border: 1px solid #A7F3D0;
+        }
+
+        .privacy-badge .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.06), 0 12px 24px rgba(0,0,0,0.06);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .card-icon.blue { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); }
+        .card-icon.amber { background: linear-gradient(135deg, #FEF3C7, #FDE68A); }
+        .card-icon.green { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); }
+        .card-icon.purple { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); }
+        .card-icon.red { background: linear-gradient(135deg, #FEE2E2, #FECACA); }
+
+        .card-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .card-header h2 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.3px;
+        }
+
+        .card p, .card li {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .card p + p {
+            margin-top: 12px;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: linear-gradient(135deg, #EFF6FF, #DBEAFE);
+            border-left: 4px solid var(--primary);
+            border-radius: 0 12px 12px 0;
+            padding: 20px 24px;
+            margin-top: 16px;
+        }
+
+        .highlight-box p {
+            color: var(--primary-dark) !important;
+            font-weight: 500;
+            font-size: 0.95rem !important;
+            margin: 0 !important;
+        }
+
+        /* No Data Section */
+        .no-data-section {
+            background: linear-gradient(135deg, #F0FDF4, #DCFCE7);
+            border: 2px solid #86EFAC;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .no-data-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 16px;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .no-data-icon svg {
+            width: 32px;
+            height: 32px;
+            color: var(--success);
+        }
+
+        .no-data-section h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #065F46;
+            margin-bottom: 10px;
+        }
+
+        .no-data-section p {
+            color: #065F46;
+            font-size: 0.95rem;
+            opacity: 0.85;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* List */
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin-top: 9px;
+            flex-shrink: 0;
+        }
+
+        /* Huawei Notice */
+        .huawei-notice {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .huawei-notice .notice-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+
+        .huawei-notice h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+
+        .huawei-notice p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            line-height: 1.7;
+        }
+
+        .huawei-notice a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .huawei-notice a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 32px 20px 48px;
+            border-top: 1px solid var(--border);
+            margin-top: 16px;
+        }
+
+        .footer-logo {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .footer p {
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+        }
+
+        .footer .last-updated {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #F1F5F9;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+            margin-top: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 640px) {
+            .hero { padding: 40px 16px 60px; }
+            .hero h1 { font-size: 1.7rem; }
+            .container { padding: 24px 16px 40px; }
+            .card { padding: 24px; }
+            .no-data-section { padding: 24px; }
+            .huawei-notice { flex-direction: column; padding: 24px; }
+        }
+
+        /* Smooth scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Nav */
+        .top-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226,232,240,0.6);
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 56px;
+            transition: box-shadow 0.3s;
+        }
+
+        .top-nav.scrolled {
+            box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-brand svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-links a {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .nav-links a:hover {
+            background: #F1F5F9;
+            color: var(--text);
+        }
+
+        @media (max-width: 640px) {
+            .nav-links { display: none; }
+        }
+
+        .hero { padding-top: 100px; }
+
+        /* Section divider */
+        .section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <nav class="top-nav" id="topNav">
+        <a href="#" class="nav-brand">
+            <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="20" fill="url(#navGrad)" opacity="0.15"/>
+                <circle cx="24" cy="20" r="8" fill="#F59E0B"/>
+                <path d="M14 30c0-3 2-5 5-5h10c3 0 5 2 5 5" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M16 36c0-2 1.5-3.5 3.5-3.5h9c2 0 3.5 1.5 3.5 3.5" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+                <defs>
+                    <linearGradient id="navGrad" x1="4" y1="4" x2="44" y2="44">
+                        <stop stop-color="#2563EB"/><stop offset="1" stop-color="#60A5FA"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+            Pacha Time
+        </a>
+        <div class="nav-links">
+            <a href="#overview">Overview</a>
+            <a href="#location">Location</a>
+            <a href="#no-data">Data Policy</a>
+            <a href="#distribution">Distribution</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <div class="hero-content">
+            <div class="hero-logo">
+                <svg viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="20" r="10" fill="#F59E0B" opacity="0.9"/>
+                    <line x1="24" y1="4" x2="24" y2="8" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="36.5" y1="8.5" x2="33.7" y2="11.3" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="40" y1="20" x2="36" y2="20" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="12" y1="20" x2="8" y2="20" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="11.5" y1="8.5" x2="14.3" y2="11.3" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M12 30c0-4 3-6 6-6h12c3 0 6 2 6 6" stroke="#3B82F6" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M14 38c0-3 2-5 4.5-5h11c2.5 0 4.5 2 4.5 5" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+                </svg>
+            </div>
+            <h1>Privacy Policy</h1>
+            <p class="subtitle">Your privacy is our priority. This policy explains how Pacha Time handles your data — and how little of it we actually use.</p>
+        </div>
+        <div class="wave-divider">
+            <svg viewBox="0 0 1440 40" preserveAspectRatio="none">
+                <path d="M0,20 C360,40 1080,0 1440,20 L1440,40 L0,40 Z" fill="#F8FAFC"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+
+        <!-- Privacy Badge -->
+        <div style="text-align:center;">
+            <div class="privacy-badge">
+                <span class="dot"></span>
+                Zero Data Collection Policy
+            </div>
+        </div>
+
+        <p class="section-label" id="overview">1. Overview</p>
+
+        <!-- Overview Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <h2>About This App</h2>
+            </div>
+            <p><strong>Pacha Time</strong> is a weather information application designed to provide you with real-time climatic data including UV index, wind speed, and temperature.</p>
+            <p>Our commitment to your privacy is simple: <strong>we collect nothing and store nothing.</strong> This app processes information in real-time to deliver accurate weather data for your location, without retaining any personal information whatsoever.</p>
+            <div class="highlight-box">
+                <p>🔒 This privacy policy is provided in compliance with the requirements of Huawei AppGallery for app distribution, as outlined in the <a href="https://developer.huawei.com/consumer/en/doc/app/50104-07" target="_blank" rel="noopener" style="color: var(--primary-dark); text-decoration: underline;">Huawei Developer Privacy Policy Guidelines</a>.</p>
+            </div>
+        </div>
+
+        <p class="section-label" id="location">2. Location Permission</p>
+
+        <!-- Location Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                        <circle cx="12" cy="9" r="2.5"/>
+                    </svg>
+                </div>
+                <h2>Why We Need Your Location</h2>
+            </div>
+            <p>This app requests access to your device's location for <strong>one purpose only</strong>:</p>
+            <ul class="info-list">
+                <li>To retrieve and display accurate, localized weather information (UV index, wind speed, temperature, and other climatic variables) relevant to your current geographical area.</li>
+            </ul>
+            <p>We do <strong>not</strong> use your location for advertising, analytics, user profiling, or any other purpose beyond providing weather services.</p>
+
+            <div class="highlight-box">
+                <p>📍 Location data is used solely at the moment of the request to fetch weather information and is <strong>immediately discarded</strong>. It is never stored, transmitted to third parties, or logged in any form.</p>
+            </div>
+        </div>
+
+        <!-- No Data Section -->
+        <p class="section-label" id="no-data">3. Data Collection & Storage Policy</p>
+
+        <div class="no-data-section">
+            <div class="no-data-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="M9 12l2 2 4-4"/>
+                </svg>
+            </div>
+            <h2>We Do Not Collect or Store Any Data</h2>
+            <p>No personal data, device information, usage analytics, crash reports, or location history is collected, stored, or shared with any third party. Period.</p>
+        </div>
+
+        <!-- Details Cards -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon green">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <h2>What We DON'T Do</h2>
+            </div>
+            <ul class="info-list">
+                <li>We do <strong>not collect</strong> personal identification information</li>
+                <li>We do <strong>not store</strong> your location history or coordinates</li>
+                <li>We do <strong>not track</strong> your app usage patterns</li>
+                <li>We do <strong>not share</strong> any data with advertisers or third-party services</li>
+                <li>We do <strong>not use</strong> analytics SDKs that report user behavior</li>
+                <li>We do <strong>not require</strong> user accounts, registration, or login</li>
+                <li>We do <strong>not log</strong> IP addresses or device identifiers</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon purple">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <h2>Third-Party Services</h2>
+            </div>
+            <p>Pacha Time may communicate with external weather data providers to retrieve climatic information. These communications contain <strong>only the minimal geographic parameters</strong> (latitude and longitude) necessary to fetch weather data for your current location.</p>
+            <p>No personally identifiable information is included in any API requests. The weather data providers do not receive, store, or process any personal data through this application.</p>
+        </div>
+
+        <p class="section-label" id="distribution">4. App Distribution & Compliance</p>
+
+        <!-- Huawei Notice -->
+        <div class="huawei-notice">
+            <div class="notice-icon">🏪</div>
+            <div>
+                <h3>Huawei AppGallery Distribution</h3>
+                <p>This privacy declaration is provided in accordance with the <a href="https://developer.huawei.com/consumer/en/doc/app/50104-07" target="_blank" rel="noopener">Huawei Developer Privacy Policy Requirements</a> for app distribution on the AppGallery platform. As stated in the <a href="https://developer.huawei.com/consumer/cn/doc/app/FAQ-faq-overview" target="_blank" rel="noopener">Huawei Developer FAQ</a>, all apps distributed through AppGallery must provide a clear and transparent privacy policy. This document fulfills that obligation.</p>
+            </div>
+        </div>
+
+        <!-- Rights Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon red">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                </div>
+                <h2>Your Rights</h2>
+            </div>
+            <p>Since we do not collect or store any personal data, there is no data to access, modify, delete, or export. However, you have full control over the app's access to your device:</p>
+            <ul class="info-list">
+                <li>You can revoke location permission at any time through your device's settings</li>
+                <li>You can uninstall the app at any time, which removes all app data from your device</li>
+                <li>Location permission requests are displayed by your operating system — you may grant or deny them at your discretion</li>
+            </ul>
+        </div>
+
+        <!-- Updates Card -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-icon blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round">
+                        <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+                        <polyline points="22 2 16 8 22 2"/>
+                    </svg>
+                </div>
+                <h2>Policy Updates</h2>
+            </div>
+            <p>We may update this privacy policy if the app's functionality changes. Any updates will be reflected on this page with a revised date. We encourage you to review this policy periodically.</p>
+            <p>If our data practices ever change to include data collection, we will update this policy and notify users accordingly before implementing such changes.</p>
+        </div>
+
+        <!-- Contact -->
+        <div class="card" style="text-align:center;">
+            <h2 style="font-size:1.1rem; margin-bottom:8px;">Questions or Concerns?</h2>
+            <p>If you have any questions about this privacy policy or how this app handles your data, please don't hesitate to reach out to us.</p>
+            <p style="margin-top:12px;">
+                <a href="mailto:al3xfernando@hotmail.com" style="color:var(--primary); text-decoration:none; font-weight:600; font-size:0.95rem;">
+                    ✉️ al3xfernando@hotmail.com
+                </a>
+            </p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">Pacha Time</div>
+        <p>Your privacy-respecting weather companion</p>
+        <div class="last-updated">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            Last updated: April 6, 2026
+        </div>
+    </footer>
+
+    <script>
+        // Nav scroll effect
+        const nav = document.getElementById('topNav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
+
